@@ -59,7 +59,7 @@ See the [screenshot gallery](docs/screenshots/) for the home page, Includes, the
 | `/includes` | Trusted file-backed content, a named region, source and CSV data included as code, CSV records and columns picked with `@rows` and `@cols`, and configuration-backed snippets |
 | `/extensions` | The extensions the demo's converter profiles enable, with their configuration |
 | `/diagrams` | Eight fenced diagram languages hydrated in the browser, and sanitized SVG image fences |
-| `/syntax` | Carve 0.2 syntax samples in canonical form |
+| `/syntax` | Carve 0.2 syntax samples: snippets, leaf extension lines, typed metadata blocks, glued div names and more |
 | `/render-targets` | One source rendered as HTML, plain text, Markdown and ANSI |
 | `/editor-preview` | Trusted symbols and source-line metadata for synchronized previews |
 | `/options` | Profiles, render settings (URL policy, heading ids, sections, typography, labels, strict losses), `Str` macros, the parsed tree, `Carve::format()` and a custom output writer |

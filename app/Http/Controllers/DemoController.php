@@ -547,6 +547,32 @@ class DemoController extends Controller
     public function syntax(CarveManager $manager): View
     {
         $samples = [
+            'snippets' => [
+                'title' => 'Snippets',
+                'blurb' => 'A {$name}: value line defines a snippet and renders nothing. Each {{ $name }} repeats '
+                    . 'the value, inside a paragraph or alone on its line.',
+                'source' => "{\$ver}: 0.2.0\n\nCarve {{ \$ver }} is out.\n\n{{ \$ver }}",
+            ],
+            'leaf_extension' => [
+                'title' => 'Leaf extension line',
+                'blurb' => 'A ::name[label]{attrs} line alone in its paragraph is a block extension. Without a '
+                    . 'registered handler it renders a div with the ext-NAME class, the label and the attributes.',
+                'source' => "::badge[New]{.demo}\n\n::youtube[dQw4w9WgXcQ]{title=Demo}",
+            ],
+            'typed_metadata' => [
+                'title' => 'Typed metadata blocks',
+                'blurb' => 'After the first line, ---yaml, ---toml and ---json open a metadata block. It renders '
+                    . 'nothing; the tree keeps it as a frontmatter node for the host to read.',
+                'source' => "The release page.\n\n---yaml\naudience: framework users\n---\n\n"
+                    . "---toml\nowner = \"docs\"\n---\n\n---json\n{\"draft\": false}\n---",
+            ],
+            'glued_div' => [
+                'title' => 'Glued div name',
+                'blurb' => ':::note with no space opens the same admonition as ::: note. The formatter writes '
+                    . 'the spaced form, so this is the one sample on the page that is not canonical.',
+                'source' => ":::note\nA glued name opens the admonition.\n:::",
+                'canonical' => false,
+            ],
             'inline_literal' => [
                 'title' => 'Inline literal',
                 'blurb' => 'A ! before a code span renders its contents as literal text with no code styling - '
@@ -640,7 +666,7 @@ class DemoController extends Controller
         ];
 
         foreach ($samples as &$sample) {
-            if ($manager->format($sample['source']) !== $sample['source']."\n") {
+            if (($sample['canonical'] ?? true) && $manager->format($sample['source']) !== $sample['source']."\n") {
                 throw new \LogicException("Syntax example is not canonical: {$sample['title']}");
             }
             $sample['html'] = $manager->toHtml($sample['source'], 'syntax');

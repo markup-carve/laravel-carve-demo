@@ -16,6 +16,20 @@ class SyntaxTest extends TestCase
         $response->assertSee('Carve Syntax');
     }
 
+    public function test_late_carve_0_2_syntax_renders(): void
+    {
+        $response = $this->get('/syntax');
+
+        $response->assertStatus(200);
+        $response->assertSee("<p>Carve 0.2.0 is out.</p>\n<p>0.2.0</p>", escape: false);
+        $response->assertSee('<div class="ext-badge demo">New</div>', escape: false);
+        $response->assertSee('<div class="ext-youtube" title="Demo">dQw4w9WgXcQ</div>', escape: false);
+        $response->assertSee('<aside class="admonition note" aria-label="Note">', escape: false);
+        $response->assertSee('<p>The release page.</p>', escape: false);
+        $response->assertDontSee('<p>audience: framework users</p>', escape: false);
+        $response->assertDontSee('owner = &quot;docs&quot;</p>', escape: false);
+    }
+
     public function test_layout_loads_the_carve_csv_and_tsv_highlighters(): void
     {
         $response = $this->get('/syntax');

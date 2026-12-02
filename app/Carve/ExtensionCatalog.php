@@ -181,6 +181,17 @@ final class ExtensionCatalog
                 ```
                 CARVE,
             ],
+            'index' => [
+                'config' => 'index',
+                'blurb' => 'The short name for index_terms: :index[...] terms gathered into an index directive.',
+                'source' => <<<'CARVE'
+                Carve renders HTML :index[HTML] and plain text.
+
+                ::: index
+
+                :::
+                CARVE,
+            ],
             'index_terms' => [
                 'config' => 'index_terms',
                 'blurb' => 'Collects :index[...] terms into an index directive with back-links.',
@@ -191,6 +202,11 @@ final class ExtensionCatalog
 
                 :::
                 CARVE,
+            ],
+            'inline_footnotes' => [
+                'config' => 'inline_footnotes',
+                'blurb' => 'Writes each inline footnote in parentheses after a space, for targets without notes.',
+                'source' => 'Carve renders everywhere.^[Same output in every engine.]',
             ],
             'link_policy' => [
                 'config' => 'link_policy',
@@ -256,6 +272,16 @@ final class ExtensionCatalog
                 ::: spoiler "Plot"
                 Everyone was a robot.
                 :::
+                CARVE,
+            ],
+            'tab_normalize' => [
+                'config' => 'tab_normalize',
+                'blurb' => 'Replaces each tab in code blocks and code spans with spaces, two by default.',
+                'source' => <<<'CARVE'
+                ```python
+                if ready:
+                	return 1
+                ```
                 CARVE,
             ],
             'table_of_contents' => [
