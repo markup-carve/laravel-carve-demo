@@ -6,9 +6,11 @@
 <div class="card">
     <h1>Carve Syntax &amp; What is New</h1>
     <p>Carve is a lightweight markup language with one syntax, one meaning, and the same HTML
-       from every implementation. This page shows the newest addition -
-       <strong>inline literals</strong> - alongside the convergence behaviours worth
-       knowing when you author Carve. Every sample below is rendered live through the
+       from every implementation. This page opens with the late Carve 0.2 additions -
+       <strong>snippets</strong>, the <strong>leaf extension line</strong>,
+       <strong>typed metadata blocks</strong> and the <strong>glued div name</strong> -
+       followed by inline literals and the convergence behaviors worth knowing when you
+       author Carve. Every sample below is rendered live through the
        <code>syntax</code> converter profile.</p>
 </div>
 
