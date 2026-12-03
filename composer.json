@@ -15,7 +15,7 @@
         "ext-dom": "*",
         "laravel/framework": "^12.0 || ^13.0",
         "laravel/tinker": "^2.10.1 || ^3.0",
-        "markup-carve/carve-php": "dev-main#eef7a32857f5308b73c9ff724feae9969a18f746",
+        "markup-carve/carve-php": "dev-main#0d2e56c680fffccfc5b9fc12052344b61d36f01e",
         "markup-carve/laravel-carve": "dev-main",
         "symfony/var-exporter": "^8.1"
     },

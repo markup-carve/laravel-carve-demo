@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "82ba30d840258bfd381d383c80e9ccdd",
+    "content-hash": "0b9313dae25e1ecf5b343babb666e001",
     "packages": [
         {
             "name": "brick/math",
@@ -1583,8 +1583,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-01T12:13:14+00:00",
-            "published-time": "2026-12-01T12:13:25+00:00"
+            "time": "2026-12-01T12:13:14+00:00"
         },
         {
             "name": "league/config",
@@ -2044,12 +2043,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/markup-carve/carve-php.git",
-                "reference": "eef7a32857f5308b73c9ff724feae9969a18f746"
+                "reference": "0d2e56c680fffccfc5b9fc12052344b61d36f01e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/markup-carve/carve-php/zipball/eef7a32857f5308b73c9ff724feae9969a18f746",
-                "reference": "eef7a32857f5308b73c9ff724feae9969a18f746",
+                "url": "https://api.github.com/repos/markup-carve/carve-php/zipball/0d2e56c680fffccfc5b9fc12052344b61d36f01e",
+                "reference": "0d2e56c680fffccfc5b9fc12052344b61d36f01e",
                 "shasum": ""
             },
             "require": {
@@ -2117,8 +2116,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-02T23:23:05+00:00",
-            "published-time": "2026-12-02T23:23:11+00:00"
+            "time": "2026-12-03T22:15:19+00:00"
         },
         {
             "name": "markup-carve/laravel-carve",
@@ -2126,12 +2124,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/markup-carve/laravel-carve.git",
-                "reference": "cd51116462bd0191038a0d6671abdc82bda88e07"
+                "reference": "6f5388b838d7621d481ffb67c5433104dc62a983"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/markup-carve/laravel-carve/zipball/cd51116462bd0191038a0d6671abdc82bda88e07",
-                "reference": "cd51116462bd0191038a0d6671abdc82bda88e07",
+                "url": "https://api.github.com/repos/markup-carve/laravel-carve/zipball/6f5388b838d7621d481ffb67c5433104dc62a983",
+                "reference": "6f5388b838d7621d481ffb67c5433104dc62a983",
                 "shasum": ""
             },
             "require": {
@@ -2141,7 +2139,7 @@
                 "illuminate/database": "^11.0 || ^12.0 || ^13.0",
                 "illuminate/support": "^11.0 || ^12.0 || ^13.0",
                 "illuminate/view": "^11.0 || ^12.0 || ^13.0",
-                "markup-carve/carve-php": "dev-main#e8bca22808e43a2ca75b3bf46006b716db3f7f34",
+                "markup-carve/carve-php": "dev-main#0d2e56c680fffccfc5b9fc12052344b61d36f01e",
                 "php": "^8.2",
                 "symfony/finder": "^7.0 || ^8.0"
             },
@@ -2195,8 +2193,7 @@
                 "issues": "https://github.com/markup-carve/laravel-carve/issues",
                 "source": "https://github.com/markup-carve/laravel-carve/tree/main"
             },
-            "time": "2026-12-02T22:09:37+00:00",
-            "published-time": "2026-12-02T22:09:43+00:00"
+            "time": "2026-12-03T22:24:03+00:00"
         },
         {
             "name": "monolog/monolog",
