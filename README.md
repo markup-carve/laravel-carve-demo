@@ -194,9 +194,7 @@ cannot leak between converter configurations.
 
 ## Authoring examples
 
-On `main` Composer installs laravel-carve and carve-php from their `main`
-branches (Carve 0.2, unreleased); the lockfile pins the commits used by the demo
-and static export.
+The demo runs on the released laravel-carve 0.2 and carve-php 0.2.
 
 The `/authoring` page runs `Carve::render()` and displays JSON frontmatter and
 collected headings. An unsaved `CarvePost` model demonstrates `AsCarve` without
