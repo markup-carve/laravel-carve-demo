@@ -6,7 +6,7 @@
     <title>@yield('title', 'Laravel Carve Demo')</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>📝</text></svg>">
     {{-- carve-css styles every construct the engine emits; the rules below only adapt it to this demo. --}}
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/markup-carve/carve-css@5c3547fe489ea86c42eed08e9b27639ac81d72f5/src/carve.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/markup-carve/carve-css@0.2.0/src/carve.css">
     <style>
         * { box-sizing: border-box; }
         body {
@@ -254,10 +254,10 @@
             onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11/build/styles/github.min.css">
     <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11/build/highlight.min.js"></script>
-    {{-- carve-grammars next2 (Carve 0.2) definitions register themselves on window.hljs: carve, plus csv/tsv so delimited table bodies show their separators. --}}
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/markup-carve/carve-grammars@79511c4ba461/shiki/table-tokens.css">
-    <script src="https://cdn.jsdelivr.net/gh/markup-carve/carve-grammars@79511c4ba461/highlightjs/carve.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/markup-carve/carve-grammars@79511c4ba461/highlightjs/delimited.js"></script>
+    {{-- carve-grammars definitions register themselves on window.hljs: carve, plus csv/tsv so delimited table bodies show their separators. --}}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/markup-carve/carve-grammars@0.2.1/shiki/table-tokens.css">
+    <script src="https://cdn.jsdelivr.net/gh/markup-carve/carve-grammars@0.2.1/highlightjs/carve.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/markup-carve/carve-grammars@0.2.1/highlightjs/delimited.js"></script>
     <script type="module">
         import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
         mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
