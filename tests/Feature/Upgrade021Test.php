@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Carve\OutlineWriter;
+use MarkupCarve\Carve\Carve;
 use Tests\TestCase;
 
 class Upgrade021Test extends TestCase
@@ -36,5 +38,14 @@ class Upgrade021Test extends TestCase
         $page->assertSee('"astVersion": "3.0"');
         $page->assertSee('Lint findings: 0');
         $page->assertSee('Tiptap JSON for setContent()');
+    }
+
+    public function test_typed_outline_writer_keeps_nested_headings(): void
+    {
+        $source = "= Top\n\n> == In quote\n\n::: note\n== In div\n:::\n";
+        $this->assertSame(
+            "- Top\n  - In quote\n  - In div\n",
+            (new OutlineWriter())->write(Carve::parse($source)),
+        );
     }
 }
