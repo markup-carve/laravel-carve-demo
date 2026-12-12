@@ -6,6 +6,7 @@
 <div class="card">
     <h1>Laravel Carve Demo</h1>
     <p>This application demonstrates the <code>markup-carve/laravel-carve</code> package.</p>
+    <p>Laravel Carve 0.2.2 with Carve PHP 0.2.1: typed options, AST 3.0 identity, and corrected long arrows.</p>
     <p>
         <a href="https://github.com/markup-carve/laravel-carve" target="_blank">GitHub</a>
         ·
@@ -81,10 +82,10 @@
 
     <div class="card">
         <h2>Extensions</h2>
-        <p>All bundled extensions: autolink, mentions, TOC, wikilinks, admonitions, tabs, code groups &amp; more.</p>
+        <p>Bundled extensions: autolink, TOC placement, wikilinks, tabs, code groups and more. Mentions and admonitions are core syntax.</p>
         <pre><code>'extensions' => [
-    ['type' => 'mentions'],
-    ['type' => 'table_of_contents'],
+    ['type' => 'toc_placement'],
+    ['type' => 'wikilinks'],
 ]</code></pre>
         <p><a href="{{ route('extensions') }}">View Demo &rarr;</a></p>
     </div>
@@ -122,6 +123,13 @@ $carve->toAnsi($src);</code></pre>
         <pre><code>'symbols' => ['spark' => '✦'],
 'source_lines' => true,</code></pre>
         <p><a href="{{ route('editor_preview') }}">View Demo &rarr;</a></p>
+    </div>
+
+    <div class="card">
+        <h2>Tiptap Document Round Trip</h2>
+        <p>Store editor JSON through <code>AsCarveDocument</code>, then read its Carve source and rendered HTML.</p>
+        <pre><code>$post->body = $tiptap->fromCarve($source);</code></pre>
+        <p><a href="{{ route('tiptap') }}">View Demo &rarr;</a></p>
     </div>
 
     <div class="card">

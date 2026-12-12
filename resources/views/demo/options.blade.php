@@ -47,9 +47,24 @@ Str::of('/Stringable/ macro')->carveText();</code></pre>
 
 <div class="card">
     <h2>Parsed tree</h2>
-    <p><code>Carve::parse()</code> returns the Carve 0.2 AST as <code>MarkupCarve\Carve\Node</code> objects.</p>
+    <p><code>Carve::parse()</code> returns a readonly <code>Document</code> with typed child nodes. The tree below uses the AST 3.0 contract and gives the document and heading stable <code>id</code> fields.</p>
     <pre><code>Carve::parse("= Title\n\nA *strong* word.\n");</code></pre>
     <pre><code>{{ implode("\n", $tree) }}</code></pre>
+    <details>
+        <summary>AST 3.0 JSON with id fields</summary>
+        <pre><code>{{ $ast_json }}</code></pre>
+    </details>
+</div>
+
+<div class="card">
+    <h2>Typed engine options</h2>
+    <p>The Laravel profile configuration above uses application-friendly keys. Direct engine calls use the readonly <code>Options</code> record and enum cases.</p>
+    <pre><code>use MarkupCarve\Carve\Carve;
+use MarkupCarve\Carve\Option\HeadingIds;
+use MarkupCarve\Carve\Options;
+
+$html = Carve::render('= Über uns', new Options(headingIds: HeadingIds::AsciiLower));</code></pre>
+    <div class="rendered carve">{!! $typed_html !!}</div>
 </div>
 
 <div class="card">

@@ -271,7 +271,7 @@ class DemoController extends Controller
         $defaultAttrsSource = <<<'CARVE'
         Here's an image:
 
-        ![Photo](https://placehold.co/150)
+        ![Photo](/images/demo-photo.svg)
 
         And a table:
 
@@ -650,6 +650,11 @@ class DemoController extends Controller
                     . 'Straight quotes curl into typographic quotes.',
                 'source' => 'Pages 10--20 cover it -- but the details --- all of them --- come later... '
                     . 'She said "it just works" and I agreed.',
+            ],
+            'long_arrows' => [
+                'title' => 'Long arrows and literal comparison',
+                'blurb' => 'The exact long-arrow spellings render as arrows; <=> stays literal text.',
+                'source' => 'Forward -->, implies ==>, equivalent <==>, and comparison <=>.',
             ],
             'footnotes' => [
                 'title' => 'Footnotes',

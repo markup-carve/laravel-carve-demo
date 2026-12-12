@@ -239,6 +239,7 @@
         <a href="{{ route('code_lines') }}" @class(['active' => request()->routeIs('code_lines')])>Code Lines</a>
         <a href="{{ route('render_targets') }}" @class(['active' => request()->routeIs('render_targets')])>Render Targets</a>
         <a href="{{ route('editor_preview') }}" @class(['active' => request()->routeIs('editor_preview')])>Editor Preview</a>
+        <a href="{{ route('tiptap') }}" @class(['active' => request()->routeIs('tiptap')])>Tiptap</a>
         <a href="{{ route('options') }}" @class(['active' => request()->routeIs('options')])>Options</a>
         <a href="{{ route('extension_catalog') }}" @class(['active' => request()->routeIs('extension_catalog')])>Extension Catalog</a>
     </nav>

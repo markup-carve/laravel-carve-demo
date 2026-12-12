@@ -7,6 +7,7 @@ namespace App\Console\Commands;
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
 use Illuminate\Routing\Route as IlluminateRoute;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\URL;
@@ -37,6 +38,9 @@ class ExportDemo extends Command
 
         mkdir($output, 0777, true);
         file_put_contents($output.'/.nojekyll', '');
+        if (!File::copyDirectory(public_path('images'), $output.'/images')) {
+            throw new RuntimeException('Could not copy the demo image into the static export.');
+        }
         URL::forceRootUrl((string) config('app.url'));
         URL::forceScheme((string) parse_url((string) config('app.url'), PHP_URL_SCHEME));
 

@@ -21,6 +21,7 @@ return [
         'code_lines' => 'browser-enhanced',
         'render_targets' => 'static',
         'editor_preview' => 'browser-enhanced',
+        'tiptap' => 'static',
         'options' => 'static',
         'extension_catalog' => 'browser-enhanced',
     ],

@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthoringController;
 use App\Http\Controllers\DemoController;
 use App\Http\Controllers\ExtensionCatalogController;
 use App\Http\Controllers\OptionsController;
+use App\Http\Controllers\TiptapController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [DemoController::class, 'index'])->name('home');
@@ -25,5 +26,6 @@ Route::get('/syntax', [DemoController::class, 'syntax'])->name('syntax');
 Route::get('/code-lines', [DemoController::class, 'codeLines'])->name('code_lines');
 Route::get('/render-targets', [DemoController::class, 'renderTargets'])->name('render_targets');
 Route::get('/editor-preview', [DemoController::class, 'editorPreview'])->name('editor_preview');
+Route::get('/tiptap', TiptapController::class)->name('tiptap');
 Route::get('/options', OptionsController::class)->name('options');
 Route::get('/extension-catalog', ExtensionCatalogController::class)->name('extension_catalog');

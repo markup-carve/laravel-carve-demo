@@ -87,8 +87,11 @@ class AuthoringController extends Controller
     private static function findings(string $source): array
     {
         return array_map(static function (Diagnostic $finding) use ($source): array {
-            return Engine::positionOf($source, max(0, $finding->startOffset)) + [
-                'code' => $finding->code,
+            $position = Engine::positionOf($source, $finding->range?->startOffset ?? 0);
+            return [
+                'line' => $position->line,
+                'column' => $position->column,
+                'code' => $finding->code->value,
                 'message' => $finding->message,
             ];
         }, Carve::lint($source));
