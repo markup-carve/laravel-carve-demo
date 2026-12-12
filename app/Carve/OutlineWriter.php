@@ -16,6 +16,9 @@ use MarkupCarve\Carve\Output\OutputWriter;
  */
 final class OutlineWriter implements OutputWriter
 {
+    /** @var list<string> */
+    private array $lines = [];
+
     public function target(): string
     {
         return 'outline';
@@ -23,22 +26,21 @@ final class OutlineWriter implements OutputWriter
 
     public function write(Document $tree, ?Options $options = null): string
     {
-        $lines = [];
-        self::collectHeadings($tree, $lines);
+        $this->lines = [];
+        $this->collectHeadings($tree);
 
-        return implode("\n", $lines)."\n";
+        return implode("\n", $this->lines)."\n";
     }
 
-    /** @param list<string> $lines */
-    private static function collectHeadings(Node $node, array &$lines): void
+    private function collectHeadings(Node $node): void
     {
         if ($node instanceof Heading) {
-            $lines[] = str_repeat('  ', $node->level - 1).'- '.Carve::plainText($node->children);
+            $this->lines[] = str_repeat('  ', $node->level - 1).'- '.Carve::plainText($node->children);
             return;
         }
         foreach ($node->children ?? [] as $child) {
             if ($child instanceof Node) {
-                self::collectHeadings($child, $lines);
+                $this->collectHeadings($child);
             }
         }
     }
