@@ -42,9 +42,9 @@ class Upgrade021Test extends TestCase
 
     public function test_typed_outline_writer_keeps_nested_headings(): void
     {
-        $source = "= Top\n\n> == In quote\n\n::: note\n== In div\n:::\n";
+        $source = "= Top\n\n> == In quote\n\n::: note\n== In div\n:::\n\n- Item\n\n  == In list\n";
         $this->assertSame(
-            "- Top\n  - In quote\n  - In div\n",
+            "- Top\n  - In quote\n  - In div\n  - In list\n",
             (new OutlineWriter())->write(Carve::parse($source)),
         );
     }

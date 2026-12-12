@@ -8,7 +8,6 @@ use MarkupCarve\Carve\Carve;
 use MarkupCarve\Carve\Ast\Node\Document;
 use MarkupCarve\Carve\Ast\Node\Heading;
 use MarkupCarve\Carve\Ast\Node;
-use MarkupCarve\Carve\Ast\BlockNode;
 use MarkupCarve\Carve\Options;
 use MarkupCarve\Carve\Output\OutputWriter;
 
@@ -38,7 +37,7 @@ final class OutlineWriter implements OutputWriter
             return;
         }
         foreach ($node->children ?? [] as $child) {
-            if ($child instanceof BlockNode) {
+            if ($child instanceof Node) {
                 self::collectHeadings($child, $lines);
             }
         }
