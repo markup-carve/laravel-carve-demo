@@ -7,7 +7,13 @@ namespace App\Http\Controllers;
 use App\Carve\OutlineWriter;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
-use MarkupCarve\Carve\Node;
+use MarkupCarve\Carve\Ast\Node;
+use MarkupCarve\Carve\Ast\Node\Heading;
+use MarkupCarve\Carve\Ast\Node\Text;
+use MarkupCarve\Carve\Ast\NodeWalker;
+use MarkupCarve\Carve\Carve as Engine;
+use MarkupCarve\Carve\Option\HeadingIds;
+use MarkupCarve\Carve\Options;
 use MarkupCarve\LaravelCarve\Facades\Carve;
 use MarkupCarve\LaravelCarve\Service\CarveConverter;
 use MarkupCarve\LaravelCarve\Service\RenderPolicy;
@@ -72,6 +78,10 @@ class OptionsController extends Controller
         $guide = resource_path('carve/authoring-guide.crv');
         $outline = new CarveConverter();
         $outline->registerWriter(new OutlineWriter());
+        $tree = Carve::parse("= Title\n\nA *strong* word.\n");
+        $children = $tree->children;
+        $children[0] = $children[0]->withId('demo-title');
+        $identifiedTree = $tree->withChildren($children)->withId('demo-document');
 
         return view('demo.options', [
             'profiles' => Carve::profiles(),
@@ -81,7 +91,9 @@ class OptionsController extends Controller
             'settings' => $settings,
             'str_html' => Str::carve('*Str* macro'),
             'str_text' => (string) Str::of('/Stringable/ macro')->carveText(),
-            'tree' => self::outlineTree(Carve::parse("= Title\n\nA *strong* word.\n")),
+            'tree' => self::outlineTree($tree),
+            'ast_json' => json_encode($identifiedTree, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
+            'typed_html' => Engine::render('= Über uns', new Options(headingIds: HeadingIds::AsciiLower)),
             'messy_source' => $messy,
             'formatted_source' => Carve::format($messy),
             'outline' => $outline->renderFileAs($guide, 'outline'),
@@ -93,14 +105,14 @@ class OptionsController extends Controller
      */
     private static function outlineTree(Node $node, int $depth = 0): array
     {
-        $label = $node->type;
-        foreach (['level', 'value'] as $field) {
-            if (isset($node->f[$field]) && is_scalar($node->f[$field])) {
-                $label .= sprintf(' %s=%s', $field, json_encode($node->f[$field], JSON_UNESCAPED_UNICODE));
-            }
+        $label = $node->type()->value;
+        if ($node instanceof Heading) {
+            $label .= ' level='.$node->level;
+        } elseif ($node instanceof Text) {
+            $label .= ' value='.json_encode($node->value, JSON_UNESCAPED_UNICODE);
         }
         $lines = [str_repeat('  ', $depth).$label];
-        foreach ($node->children ?? [] as $child) {
+        foreach ((new NodeWalker($node))->children($node) as $child) {
             array_push($lines, ...self::outlineTree($child, $depth + 1));
         }
 

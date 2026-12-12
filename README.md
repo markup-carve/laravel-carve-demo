@@ -59,10 +59,11 @@ See the [screenshot gallery](docs/screenshots/) for the home page, Includes, the
 | `/includes` | Trusted file-backed content, a named region, source and CSV data included as code, CSV records and columns picked with `@rows` and `@cols`, and configuration-backed snippets |
 | `/extensions` | The extensions the demo's converter profiles enable, with their configuration |
 | `/diagrams` | Eight fenced diagram languages hydrated in the browser, and sanitized SVG image fences |
-| `/syntax` | Carve 0.2 syntax samples: snippets, leaf extension lines, typed metadata blocks, glued div names and more |
+| `/syntax` | Carve 0.2 syntax samples: snippets, leaf extension lines, typed metadata blocks, long arrows, literal `<=>`, glued div names and more |
 | `/render-targets` | One source rendered as HTML, plain text, Markdown and ANSI |
 | `/editor-preview` | Trusted symbols and source-line metadata for synchronized previews |
-| `/options` | Profiles, render settings (URL policy, heading ids, sections, typography, labels, strict losses), `Str` macros, the parsed tree, `Carve::format()` and a custom output writer |
+| `/tiptap` | Tiptap JSON through `AsCarveDocument`, with Carve source and rendered output after a cast round trip |
+| `/options` | Profiles, render settings (URL policy, heading ids, sections, typography, labels, strict losses), typed engine options, an AST 3.0 tree with ids, `Str` macros, `Carve::format()` and a custom output writer |
 | `/extension-catalog` | Every extension name of `ExtensionFactory::types()`, each rendered from a sample |
 
 ## Features Demonstrated
@@ -194,7 +195,7 @@ cannot leak between converter configurations.
 
 ## Authoring examples
 
-The demo runs on the released laravel-carve 0.2 and carve-php 0.2.
+The demo runs on the released laravel-carve 0.2.2 and carve-php 0.2.1.
 
 The `/authoring` page runs `Carve::render()` and displays JSON frontmatter and
 collected headings. An unsaved `CarvePost` model demonstrates `AsCarve` without

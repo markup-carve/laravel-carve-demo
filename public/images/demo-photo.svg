@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="Illustration of hills and sun">
+  <rect width="150" height="150" rx="12" fill="#dbeafe"/>
+  <circle cx="109" cy="42" r="18" fill="#fbbf24"/>
+  <path d="M0 124 48 59l38 52 24-31 40 44v26H0Z" fill="#60a5fa"/>
+  <path d="M0 137 51 84l32 39 29-20 38 34v13H0Z" fill="#2563eb"/>
+</svg>

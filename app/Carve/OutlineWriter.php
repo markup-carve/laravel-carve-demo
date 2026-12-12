@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace App\Carve;
 
 use MarkupCarve\Carve\Carve;
-use MarkupCarve\Carve\Node;
+use MarkupCarve\Carve\Ast\Node\Document;
+use MarkupCarve\Carve\Ast\Node\Heading;
+use MarkupCarve\Carve\Ast\NodeWalker;
+use MarkupCarve\Carve\Options;
 use MarkupCarve\Carve\Output\OutputWriter;
 
 /**
@@ -18,22 +21,14 @@ final class OutlineWriter implements OutputWriter
         return 'outline';
     }
 
-    /**
-     * @param array<string, mixed> $options
-     */
-    public function write(Node $tree, array $options = []): string
+    public function write(Document $tree, ?Options $options = null): string
     {
         $lines = [];
-        $visit = static function (Node $node) use (&$visit, &$lines): void {
-            if ($node->type === 'heading') {
-                $level = (int) ($node->f['level'] ?? 1);
-                $lines[] = str_repeat('  ', $level - 1).'- '.Carve::plainText($node->children ?? []);
+        foreach ((new NodeWalker($tree))->filter(Heading::class) as $heading) {
+            if ($heading instanceof Heading) {
+                $lines[] = str_repeat('  ', $heading->level - 1).'- '.Carve::plainText($heading->children);
             }
-            foreach ($node->children ?? [] as $child) {
-                $visit($child);
-            }
-        };
-        $visit($tree);
+        }
 
         return implode("\n", $lines)."\n";
     }

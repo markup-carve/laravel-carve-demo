@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace App\Carve;
 
 use MarkupCarve\Carve\Include\IncludeResolver;
+use MarkupCarve\Carve\Include\IncludeRequest;
+use MarkupCarve\Carve\Include\IncludeResponse;
+use MarkupCarve\Carve\Include\IncludeFailure;
 
 /**
  * Serves include directives from snippets kept in configuration instead of files.
@@ -19,18 +22,15 @@ final class ConfigIncludeResolver implements IncludeResolver
     {
     }
 
-    /**
-     * @param array{path: string, options: array<mixed>, section?: mixed, from?: string, budget: int} $request
-     *
-     * @return array{text: string, id: string}|array{error: string}
-     */
-    public function resolve(array $request): array
+    public function resolve(IncludeRequest $request): IncludeResponse
     {
-        $path = $request['path'];
+        $path = $request->path;
         $source = $this->snippets[$path] ?? null;
         $this->dependencies['config:' . $path] = ['path' => 'config:' . $path, 'resolved' => $source !== null];
 
-        return $source === null ? ['error' => 'not_found'] : ['text' => $source, 'id' => 'config:' . $path];
+        return $source === null
+            ? new IncludeResponse(failure: IncludeFailure::NotFound)
+            : new IncludeResponse(text: $source, id: 'config:' . $path);
     }
 
     /** @return list<array{path: string, resolved: bool}> */

@@ -34,3 +34,12 @@ Line numbers only, counted from 1:
 composer require markup-carve/carve-php
 vendor/bin/carve render README.crv
 ```
+
+Carve source uses the bundled carve-grammars highlighter:
+
+```carve
+= Release notes
+
+|= Package |= Version |
+| carve-php | 0.2.1 |
+```
