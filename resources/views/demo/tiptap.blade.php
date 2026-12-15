@@ -5,7 +5,7 @@
 @section('body')
 <div class="card">
     <h1>Tiptap document round trip</h1>
-    <p>Laravel Carve 0.2.2 includes <code>AsCarveDocument</code> for a Tiptap JSON column. The cast stores editor JSON unchanged and exposes Carve source, HTML, plain text and lint findings through the typed 0.2.1 engine.</p>
+    <p>Laravel Carve 0.2.2 includes <code>AsCarveDocument</code> for a Tiptap JSON column. The cast stores editor JSON unchanged and exposes Carve source, HTML, plain text and lint findings through the typed 0.2.2 engine.</p>
     <pre><code>use MarkupCarve\LaravelCarve\Casts\AsCarveDocument;
 
 protected function casts(): array
