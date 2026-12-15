@@ -6,7 +6,7 @@
 <div class="card">
     <h1>Laravel Carve Demo</h1>
     <p>This application demonstrates the <code>markup-carve/laravel-carve</code> package.</p>
-    <p>Laravel Carve 0.2.2 with Carve PHP 0.2.1: typed options, AST 3.0 identity, and corrected long arrows.</p>
+    <p>Laravel Carve 0.2.2 with Carve PHP 0.2.2: typed options, AST 3.0 identity, and corrected long arrows.</p>
     <p>
         <a href="https://github.com/markup-carve/laravel-carve" target="_blank">GitHub</a>
         ·
