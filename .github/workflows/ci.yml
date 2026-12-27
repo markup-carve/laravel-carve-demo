@@ -69,3 +69,6 @@ jobs:
         run: |
           php artisan config:clear
           vendor/bin/phpunit
+
+      - name: Test browser scripts
+        run: node --test tests/js/*.test.mjs
