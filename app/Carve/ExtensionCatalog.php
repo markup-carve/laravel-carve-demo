@@ -76,7 +76,7 @@ final class ExtensionCatalog
                 ```
 
                 ```bash [npm]
-                npm install @markup-carve/carve-js
+                npm install @markup-carve/carve
                 ```
                 :::
                 CARVE,
@@ -161,15 +161,15 @@ final class ExtensionCatalog
             'heading_permalinks' => [
                 'config' => 'heading_permalinks',
                 'blurb' => 'Appends a permalink anchor to each heading.',
-                'source' => '= Install',
+                'source' => '= Permalink target',
             ],
             'heading_reference' => [
                 'config' => 'heading_reference',
                 'blurb' => 'Marks an undefined reference link that resolves to a heading with a class.',
                 'source' => <<<'CARVE'
-                = Install
+                = Referenced heading
 
-                See [Install][].
+                See [Referenced heading][].
                 CARVE,
             ],
             'img_fence' => [
@@ -196,7 +196,7 @@ final class ExtensionCatalog
                 'config' => 'index_terms',
                 'blurb' => 'Collects :index[...] terms into an index directive with back-links.',
                 'source' => <<<'CARVE'
-                Carve renders HTML :index[HTML] and plain text.
+                Carve renders HTML and plain text :index[plain text].
 
                 ::: index
 
@@ -288,7 +288,7 @@ final class ExtensionCatalog
                 'config' => 'table_of_contents',
                 'blurb' => 'Prepends a table of contents built from the headings.',
                 'source' => <<<'CARVE'
-                = Install
+                = Contents example
 
                 == Requirements
                 CARVE,
@@ -318,7 +318,7 @@ final class ExtensionCatalog
 
                 :::
 
-                = Install
+                = Placed contents example
                 CARVE,
             ],
             'vega_lite' => [
