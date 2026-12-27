@@ -40,7 +40,7 @@
 
 <div class="card">
     <h2>Configuration</h2>
-    <pre><code>// config/carve.php
+    <pre><code>// config/carve.php (excerpt; the demo's pages use the other profiles in that file too)
 return [
     'converters' => [
         'trusted' => [

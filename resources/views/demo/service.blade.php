@@ -61,11 +61,11 @@ public function show(CarveManager $manager): View
 
 <div class="card">
     <h2>Configuration</h2>
-    <pre><code>// config/carve.php
+    <pre><code>// config/carve.php (excerpt; the demo's pages use the other profiles in that file too)
 return [
     'converters' => [
         'default' => [
-            'raw_html' => true,
+            'raw_html' => false,
         ],
         'user_content' => [
             'raw_html' => false,
@@ -73,7 +73,7 @@ return [
     ],
     'cache' => [
         'enabled' => true,
-        'store' => null,
+        'store' => 'array',
     ],
 ];</code></pre>
 </div>
