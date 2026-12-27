@@ -22,6 +22,8 @@ class SyntaxTest extends TestCase
         $this->get('/syntax')->assertOk()->assertDontSee('no + continuation marker')->assertSee('A line holding only a +');
 
         $this->assertSame("- a\n\n  > b\n", Carve::format("- a\n+\n> b\n"));
+        $this->assertStringContainsString('<blockquote>', Carve::render("- outer\n  - a\n+\n> b\n"));
+        $this->assertStringNotContainsString('<blockquote>', Carve::render("- outer\n  - a\n  +\n  > b\n"));
     }
 
     public function test_late_carve_0_2_syntax_renders(): void

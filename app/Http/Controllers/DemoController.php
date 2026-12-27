@@ -634,7 +634,7 @@ class DemoController extends Controller
             'item_continuation' => [
                 'title' => 'Blocks inside a list item',
                 'blurb' => 'A block indented to the item content column belongs to the item, after a blank line. '
-                    . 'A line holding only a + at the item marker column also attaches the block after it; the formatter rewrites that to this form.',
+                    . 'A line holding only a + in the first column also attaches the block after it to the open item; the formatter rewrites that to this form.',
                 'source' => "- Install the package\n\n  > Run composer from the project root.\n- Publish the config",
             ],
             'delimited_tables' => [
