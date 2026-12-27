@@ -102,7 +102,7 @@ class DemoController extends Controller
         $preview = [
             'title' => $data['title'],
             'body_html' => $carve->toHtml($data['body']),
-            'comment_html' => !empty($data['comment'])
+            'comment_html' => ($data['comment'] ?? '') !== ''
                 ? $manager->toHtml($data['comment'], 'user_content')
                 : null,
         ];

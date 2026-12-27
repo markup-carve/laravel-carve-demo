@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Carve\OutlineWriter;
+use App\Models\TiptapPost;
 use MarkupCarve\Carve\Carve;
 use Tests\TestCase;
 
@@ -28,6 +29,17 @@ class Upgrade021Test extends TestCase
         foreach (['language-php', 'language-js', 'language-carve'] as $language) {
             $page->assertSee($language);
         }
+    }
+
+    public function test_tiptap_cast_accepts_unfinished_editor_states(): void
+    {
+        $emptyHeading = new TiptapPost(['body' => ['type' => 'doc', 'content' => [['type' => 'heading', 'attrs' => ['level' => 2]]]]]);
+        $leadingSpace = new TiptapPost(['body' => ['type' => 'doc', 'content' => [
+            ['type' => 'paragraph', 'content' => [['type' => 'text', 'text' => ' Hello']]],
+        ]]]);
+
+        $this->assertSame('', trim($emptyHeading->body->carve()));
+        $this->assertSame("Hello\n", $leadingSpace->body->carve());
     }
 
     public function test_tiptap_cast_round_trip_keeps_source_and_renders_html(): void
