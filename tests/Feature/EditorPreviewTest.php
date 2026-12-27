@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use Illuminate\Cache\Events\CacheHit;
+use Illuminate\Support\Facades\Event;
 use MarkupCarve\LaravelCarve\Service\CarveManager;
 use Tests\TestCase;
 
@@ -32,8 +34,17 @@ class EditorPreviewTest extends TestCase
         $source = "```=html\n<strong>trusted</strong>\n```";
         $manager = $this->app->make(CarveManager::class);
 
+        $hits = 0;
+        Event::listen(CacheHit::class, static function () use (&$hits): void {
+            ++$hits;
+        });
+
         $safe = $manager->toHtml($source, 'user_content');
         $trusted = $manager->toHtml($source, 'trusted');
+        self::assertSame(0, $hits);
+        self::assertSame($safe, $manager->toHtml($source, 'user_content'));
+        self::assertSame($trusted, $manager->toHtml($source, 'trusted'));
+        self::assertSame(2, $hits);
 
         self::assertNotSame($safe, $trusted);
         self::assertStringContainsString('<strong>trusted</strong>', $trusted);

@@ -81,7 +81,9 @@
     <p>Every shorthand the <code>ExtensionFactory</code> understands is discoverable via
        <code>ExtensionFactory::types()</code>. Pass any of these as a bare string (or an
        <code>['type' =&gt; '...']</code> array) in a converter profile's
-       <code>extensions</code> list.</p>
+       <code>extensions</code> list. Two need options: <code>default_attributes</code> takes
+       <code>defaults</code> and <code>fenced_render</code> takes <code>language</code>; the
+       <a href="{{ route('extension_catalog') }}">Extension Catalog</a> shows both.</p>
     <div class="types-grid">
         @foreach ($extension_types as $type)
             <code class="type-chip">{{ $type }}</code>

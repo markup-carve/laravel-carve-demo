@@ -126,11 +126,11 @@ $request->validate([
 ### Multiple Converter Profiles
 
 ```php
-// config/carve.php
+// config/carve.php (excerpt; the demo's pages use the other profiles in that file too)
 return [
     'converters' => [
         'default' => [
-            'raw_html' => true,
+            'raw_html' => false,
             'extensions' => [
                 ['type' => 'autolink'],
                 ['type' => 'smart_quotes'],
@@ -190,8 +190,9 @@ The `editor_preview` profile demonstrates the `symbols` and
 must never be populated from user input. Source-line mode adds 1-based
 `data-source-line` attributes to rendered blocks for editor scroll sync.
 The demo also enables the self-contained `array` cache store; its feature tests
-render identical source through the default and trusted profiles to prove cached HTML
-cannot leak between converter configurations.
+render identical source through the `user_content` and `trusted` profiles to prove
+cached HTML cannot leak between converter configurations. The `default` profile is
+not cached, because its `details` and `code_group` extensions hold closures.
 
 ## Authoring examples
 

@@ -27,6 +27,9 @@ class AppServiceProvider extends ServiceProvider
     {
         // A profile customizer: the config_snippets converter resolves includes from configuration.
         $this->app->afterResolving(CarveManager::class, function (CarveManager $manager): void {
+            if (config('carve.converters.config_snippets') === null) {
+                return;
+            }
             $manager->extend('config_snippets', function (CarveConverter $converter): void {
                 $converter->setOption('includes', [
                     'resolver' => $this->app->make(ConfigIncludeResolver::class),

@@ -5,7 +5,7 @@
 @section('body')
 <div class="card">
     <h1>Extension Catalog</h1>
-    <p>Every extension name that a profile's <code>extensions</code> list accepts, from <code>ExtensionFactory::types()</code>, rendered with a sample. A name is enough; an array passes options by their snake_case factory parameter names.</p>
+    <p>Every extension name that a profile's <code>extensions</code> list accepts, from <code>ExtensionFactory::types()</code>, rendered with a sample. A name is enough, except for <code>default_attributes</code> (needs <code>defaults</code>) and <code>fenced_render</code> (needs <code>language</code>); an array passes options by their snake_case factory parameter names.</p>
     <pre><code>'extensions' => [
     'details',
     ['type' => 'external_links', 'target' => '_blank'],
