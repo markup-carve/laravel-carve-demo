@@ -15,6 +15,15 @@
     // wires the remaining six renderers here. Every renderer is wrapped so a
     // failure leaves the readable <pre>/<div> source in place.
 
+    // The libraries need an attached target, so draw next to the source and drop it on success.
+    const drawBeside = async (el, target, draw) => {
+        el.after(target);
+        try {
+            await draw();
+            el.remove();
+        } catch (e) { target.remove(); /* keep source */ }
+    };
+
     // Graphviz -> viz.js (WASM), pure in-browser.
     try {
         const { instance } = await import('https://cdn.jsdelivr.net/npm/@viz-js/viz@3/lib/viz-standalone.mjs');
@@ -56,8 +65,7 @@
                 const target = document.createElement('div');
                 target.style.width = '100%';
                 target.style.maxWidth = '480px';
-                el.replaceWith(target);
-                window.vegaEmbed(target, spec, { actions: false });
+                drawBeside(el, target, () => window.vegaEmbed(target, spec, { actions: false }));
             } catch (e) { /* keep source */ }
         });
     }
@@ -84,8 +92,7 @@
                 wrap.style.maxWidth = '480px';
                 const canvas = document.createElement('canvas');
                 wrap.appendChild(canvas);
-                el.replaceWith(wrap);
-                new window.Chart(canvas, cfg);
+                drawBeside(el, wrap, () => { new window.Chart(canvas, cfg); });
             } catch (e) { /* keep source */ }
         });
     }
@@ -98,8 +105,7 @@
                 const source = JSON.parse(el.textContent);
                 const target = document.createElement('div');
                 target.id = 'wavedrom_target_' + i;
-                el.replaceWith(target);
-                render.call(window.WaveDrom, i, source, 'wavedrom_target_');
+                drawBeside(el, target, () => render.call(window.WaveDrom, i, source, 'wavedrom_target_'));
             } catch (e) { /* keep source */ }
         });
     }
@@ -107,12 +113,8 @@
     // ABC notation -> abcjs renders sheet music as SVG.
     if (window.ABCJS) {
         root.querySelectorAll('pre.abc').forEach((el) => {
-            try {
-                const source = el.textContent;
-                const target = document.createElement('div');
-                el.replaceWith(target);
-                window.ABCJS.renderAbc(target, source, { responsive: 'resize' });
-            } catch (e) { /* keep source */ }
+            const target = document.createElement('div');
+            drawBeside(el, target, () => window.ABCJS.renderAbc(target, el.textContent, { responsive: 'resize' }));
         });
     }
 </script>
