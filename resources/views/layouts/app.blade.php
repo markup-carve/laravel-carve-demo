@@ -83,6 +83,12 @@
         .rendered hr { border: 0; border-top: 1px solid #ddd; margin: 1.5em 0; }
         .rendered img, .rendered svg, .rendered canvas { max-width: 100%; height: auto; }
         .rendered pre.mermaid, .diagram-draw > pre[class] { background: #fff; color: #222; border: 1px dashed #ddd; }
+        /* JSON diagram sources sit in a script element, which browsers hide by default. */
+        .rendered .vega-lite > script, .rendered .chart > script {
+            display: block; padding: 15px; white-space: pre-wrap; word-break: break-word;
+            font-family: 'SF Mono', Monaco, monospace; font-size: 14px;
+            background: #fff; color: #222; border: 1px dashed #ddd; border-radius: 6px;
+        }
         .rendered pre.mermaid[data-processed] { border: 0; padding: 0; }
         .rendered pre.mermaid[data-processed] svg { display: block; margin: 0 auto; }
         .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
