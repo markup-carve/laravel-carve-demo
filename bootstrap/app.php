@@ -11,7 +11,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Leading spaces are structure in Carve.
+        $middleware->trimStrings(except: ['body', 'comment']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

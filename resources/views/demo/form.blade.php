@@ -13,7 +13,7 @@
         <h2>Article Form</h2>
 
         @if (config('demo-pages.static_export'))
-            <p class="warning">This form works only in a local checkout. Clone the repository and run <code>composer install &amp;&amp; php artisan serve</code>.</p>
+            <p class="warning">This form works only in a local checkout. Clone the repository and follow its <a href="https://github.com/markup-carve/laravel-carve-demo#installation">installation steps</a>.</p>
         @endif
 
         <form method="POST" action="{{ route('form.submit') }}">
