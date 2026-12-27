@@ -102,7 +102,7 @@ class DemoController extends Controller
         $preview = [
             'title' => $data['title'],
             'body_html' => $carve->toHtml($data['body']),
-            'comment_html' => !empty($data['comment'])
+            'comment_html' => ($data['comment'] ?? '') !== ''
                 ? $manager->toHtml($data['comment'], 'user_content')
                 : null,
         ];
@@ -130,7 +130,7 @@ class DemoController extends Controller
         ```
 
         ```bash [JavaScript]
-        npm install @markup-carve/carve-js
+        npm install @markup-carve/carve
         ```
         :::
         CARVE;
@@ -318,7 +318,7 @@ class DemoController extends Controller
         ```
 
         ```bash [NPM]
-        npm install @example/carve
+        npm install @markup-carve/carve
         ```
 
         ```yaml [Docker]
@@ -634,7 +634,7 @@ class DemoController extends Controller
             'item_continuation' => [
                 'title' => 'Blocks inside a list item',
                 'blurb' => 'A block indented to the item content column belongs to the item, after a blank line. '
-                    . 'Carve 0.2 has no + continuation marker: indentation alone attaches the block.',
+                    . 'A line holding only a + in the first column also attaches the block after it to the open item; the formatter rewrites that to this form.',
                 'source' => "- Install the package\n\n  > Run composer from the project root.\n- Publish the config",
             ],
             'delimited_tables' => [

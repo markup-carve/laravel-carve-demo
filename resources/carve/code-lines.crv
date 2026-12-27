@@ -32,7 +32,7 @@ Line numbers only, counted from 1:
 {.line-numbers}
 ```sh
 composer require markup-carve/carve-php
-vendor/bin/carve render README.crv
+vendor/bin/carve render resources/carve/authoring-guide.crv
 ```
 
 Carve source uses the bundled carve-grammars highlighter:
@@ -41,5 +41,5 @@ Carve source uses the bundled carve-grammars highlighter:
 = Release notes
 
 |= Package |= Version |
-| carve-php | 0.2.2 |
+| carve-php | 0.2.3 |
 ```

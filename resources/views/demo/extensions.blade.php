@@ -154,7 +154,7 @@
 
 <div class="card">
     <h2>Frontmatter</h2>
-    <p>Parses YAML/TOML/JSON frontmatter blocks at the start of documents.</p>
+    <p>Recognizes YAML, TOML and JSON frontmatter blocks at the start of documents. <code>meta()</code> decodes JSON, and YAML when <code>symfony/yaml</code> is installed; it returns an empty array for TOML.</p>
     <div class="columns">
         <div>
             <h3>Source</h3>

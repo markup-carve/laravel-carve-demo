@@ -27,6 +27,13 @@ class ExtensionCatalogTest extends TestCase
         }
     }
 
+    public function test_catalog_page_has_no_duplicate_ids(): void
+    {
+        preg_match_all('/\sid="([^"]+)"/', (string) $this->get('/extension-catalog')->getContent(), $matches);
+
+        $this->assertSame([], array_values(array_diff_assoc($matches[1], array_unique($matches[1]))));
+    }
+
     public function test_catalog_page_renders_every_entry(): void
     {
         $response = $this->get('/extension-catalog')->assertOk();

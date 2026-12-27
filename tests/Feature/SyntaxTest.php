@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use MarkupCarve\Carve\Carve;
 use Tests\TestCase;
 
 class SyntaxTest extends TestCase
@@ -14,6 +15,15 @@ class SyntaxTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('Carve Syntax');
+    }
+
+    public function test_the_plus_line_is_described_as_the_engine_reads_it(): void
+    {
+        $this->get('/syntax')->assertOk()->assertDontSee('no + continuation marker')->assertSee('A line holding only a +');
+
+        $this->assertSame("- a\n\n  > b\n", Carve::format("- a\n+\n> b\n"));
+        $this->assertStringContainsString('<blockquote>', Carve::render("- outer\n  - a\n+\n> b\n"));
+        $this->assertStringNotContainsString('<blockquote>', Carve::render("- outer\n  - a\n  +\n  > b\n"));
     }
 
     public function test_late_carve_0_2_syntax_renders(): void
