@@ -26,7 +26,10 @@ class FormTest extends TestCase
 
     public function test_a_blank_body_is_rejected(): void
     {
-        $this->post('/form', ['title' => 'Test', 'body' => "  \r\n "])->assertSessionHasErrors('body');
+        foreach (["  \r\n ", "\u{A0}"] as $blank) {
+            $this->post('/form', ['title' => 'Test', 'body' => $blank])
+                ->assertSessionHasErrors(['body' => 'The body field is required.']);
+        }
     }
 
     public function test_a_zero_comment_is_shown(): void
