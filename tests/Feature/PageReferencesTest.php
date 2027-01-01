@@ -6,6 +6,8 @@ namespace Tests\Feature;
 
 use Dom\Element;
 use Dom\HTMLDocument;
+use GuzzleHttp\Psr7\Uri;
+use GuzzleHttp\Psr7\UriResolver;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
@@ -70,13 +72,15 @@ class PageReferencesTest extends TestCase
 
     public function test_the_check_reports_duplicates_and_missing_targets(): void
     {
-        $html = '<!DOCTYPE html><p id="a"></p><p id="a"></p><a href="#b"></a><a href="#a"></a><a href="/other#c"></a>'
+        $html = '<!DOCTYPE html><p id="a"></p><p id="a"></p><a href="#b"></a><a href="#a"></a><a href="/other#c"></a><a href="other#g"></a><a href="?view=full#h"></a>'
             .'<a href="https://example.com/#d"></a><label for="e"></label><p aria-labelledby="a f"></p><a href="#%C3%BC"></a><p id="ü"></p>';
 
         $this->assertSame([
             '/page: id "a" occurs 2 times',
             '/page: href "#b" has no target',
             '/page: href "/other#c" has no target',
+            '/page: href "other#g" has no target',
+            '/page: href "?view=full#h" has no target',
             '/page: for "e" has no target',
             '/page: aria-labelledby "f" has no target',
         ], self::problems(['/page' => $html, '/other' => '<!DOCTYPE html><p id="a"></p>']));
@@ -132,10 +136,15 @@ class PageReferencesTest extends TestCase
         $missing = [];
         foreach (['href', 'xlink:href'] as $name) {
             $url = (string) $element->getAttribute($name);
-            [$target, $fragment] = [...explode('#', $url, 2), ''];
-            $target = str_starts_with($target, url('/')) ? substr($target, strlen(url('/'))) ?: '/' : $target;
-            $target = $target === '' ? $path : explode('?', $target)[0];
-            if ($fragment !== '' && isset($ids[$target]) && ! in_array(rawurldecode($fragment), $ids[$target], true)) {
+            if (! str_contains($url, '#')) {
+                continue;
+            }
+            $root = rtrim(url('/'), '/');
+            $link = UriResolver::resolve(new Uri($root.$path), new Uri($url));
+            $address = (string) $link->withQuery('')->withFragment('');
+            $target = str_starts_with($address.'/', $root.'/') ? substr($address, strlen($root)) ?: '/' : '';
+            $fragment = rawurldecode($link->getFragment());
+            if ($fragment !== '' && isset($ids[$target]) && ! in_array($fragment, $ids[$target], true)) {
                 $missing[] = "{$name} \"{$url}\"";
             }
         }
