@@ -41,7 +41,7 @@ public function show(CarveConverterInterface $carve): View
 
 public function show(CarveManager $manager): View
 {
-    $html = $manager->toHtml($userContent, 'user_content');
+    $html = $manager->toHtml($userContent, 'user_content', 'comment-');
 }</code></pre>
 
     <div class="columns">

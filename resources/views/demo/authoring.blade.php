@@ -10,7 +10,7 @@
 
 <div class="card">
     <h2>Rendered values and metadata</h2>
-    <pre><code>$document = Carve::render($source);
+    <pre><code>$document = Carve::render($source, idPrefix: 'post-');
 $document->html;
 $document->toc();
 $document->meta('title');</code></pre>
@@ -38,11 +38,11 @@ protected function casts(): array
 }
 
 $post = new CarvePost(['body' => $source]);
-&lt;x-carve :source="$post->body" class="rendered carve" /&gt;</code></pre>
+&lt;x-carve :source="$post->body" profile="default" id-prefix="post-" class="rendered carve" /&gt;</code></pre>
     <h3>Stored attribute</h3>
     <pre><code>{{ $post->getAttributes()['body'] }}</code></pre>
     <h3>Component output</h3>
-    <x-carve :source="$post->body" class="rendered carve" />
+    <x-carve :source="$post->body" profile="default" id-prefix="post-" class="rendered carve" />
 </div>
 
 <div class="card">

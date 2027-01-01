@@ -60,10 +60,10 @@ class ArticleRequest extends FormRequest
 
         <h3>Blade Render</h3>
         <pre><code>{{-- Trusted content --}}
-@@carve($article->body)
+@@carve($article->body, idPrefix: 'body-')
 
 {{-- User content (raw HTML off) --}}
-&#123;!! Carve::toHtml($comment, 'user_content') !!&#125;</code></pre>
+&#123;!! Carve::toHtml($comment, 'user_content', 'comment-') !!&#125;</code></pre>
     </div>
 </div>
 
