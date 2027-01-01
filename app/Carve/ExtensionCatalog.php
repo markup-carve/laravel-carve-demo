@@ -284,6 +284,16 @@ final class ExtensionCatalog
                 ```
                 CARVE,
             ],
+            'table_chart' => [
+                'config' => 'table_chart',
+                'blurb' => 'Draws a Chart.js chart from a table with a chart attribute and keeps the table below it.',
+                'source' => <<<'CARVE'
+                {chart=bar}
+                |= Quarter |= Orders |
+                | Q1 | 12 |
+                | Q2 | 18 |
+                CARVE,
+            ],
             'table_of_contents' => [
                 'config' => 'table_of_contents',
                 'blurb' => 'Prepends a table of contents built from the headings.',

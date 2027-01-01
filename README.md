@@ -79,6 +79,9 @@ See the [screenshot gallery](docs/screenshots/) for the home page, Includes, the
 
 {{-- Plain text, HTML-escaped --}}
 @carveText($article->body)
+
+{{-- Several texts on one page: an id prefix keeps their ids unique --}}
+@carve($comment->body, 'user_content', 'comment-')
 ```
 
 ### Facade
@@ -196,7 +199,7 @@ not cached, because its `details` and `code_group` extensions hold closures.
 
 ## Authoring examples
 
-The demo runs on the released laravel-carve 0.2.2 and carve-php 0.2.3.
+The demo runs on the released laravel-carve 0.2.5 and carve-php 0.2.4.
 
 The `/authoring` page runs `Carve::render()` and displays JSON frontmatter and
 collected headings. An unsaved `CarvePost` model demonstrates `AsCarve` without

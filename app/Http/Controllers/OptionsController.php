@@ -87,7 +87,7 @@ class OptionsController extends Controller
             'profiles' => Carve::profiles(),
             'default_profile' => Carve::getDefaultProfile(),
             'source' => self::SOURCE,
-            'default_html' => Carve::toHtml(self::SOURCE),
+            'default_html' => Carve::toHtml(self::SOURCE, idPrefix: 'default-'),
             'settings' => $settings,
             'str_html' => Str::carve('*Str* macro'),
             'str_text' => (string) Str::of('/Stringable/ macro')->carveText(),

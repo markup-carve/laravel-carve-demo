@@ -14,9 +14,9 @@ class ExtensionCatalogController extends Controller
     public function __invoke(ExtensionFactory $factory): View
     {
         $entries = ExtensionCatalog::entries();
-        foreach ($entries as &$entry) {
+        foreach ($entries as $name => &$entry) {
             $converter = new CarveConverter(options: ['extensions' => $factory->create($entry['config'])]);
-            $entry['html'] = $converter->toHtml($entry['source']);
+            $entry['html'] = $converter->withIdPrefix($name.'-')->toHtml($entry['source']);
         }
         unset($entry);
 

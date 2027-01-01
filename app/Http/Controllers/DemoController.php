@@ -73,7 +73,7 @@ class DemoController extends Controller
         return view('demo.service', [
             'html' => $carve->toHtml(self::SAMPLE_DJOT),
             'text' => $carve->toText(self::SAMPLE_DJOT),
-            'safe_html' => $manager->toHtml(self::USER_CONTENT, 'user_content'),
+            'safe_html' => $manager->toHtml(self::USER_CONTENT, 'user_content', 'comment-'),
             'carve_source' => self::SAMPLE_DJOT,
             'user_source' => self::USER_CONTENT,
         ]);
@@ -94,16 +94,15 @@ class DemoController extends Controller
         ]);
     }
 
-    public function formSubmit(ArticleRequest $request, CarveConverterInterface $carve): \Illuminate\Http\RedirectResponse
+    public function formSubmit(ArticleRequest $request, CarveManager $manager): \Illuminate\Http\RedirectResponse
     {
         $data = $request->validated();
-        $manager = app(CarveManager::class);
 
         $preview = [
             'title' => $data['title'],
-            'body_html' => $carve->toHtml($data['body']),
+            'body_html' => $manager->toHtml($data['body'], idPrefix: 'body-'),
             'comment_html' => ($data['comment'] ?? '') !== ''
-                ? $manager->toHtml($data['comment'], 'user_content')
+                ? $manager->toHtml($data['comment'], 'user_content', 'comment-')
                 : null,
         ];
 
@@ -137,8 +136,8 @@ class DemoController extends Controller
 
         return view('demo.static_mode', [
             'source' => $source,
-            'interactive_html' => $manager->toHtml($source, 'default'),
-            'static_html' => $manager->toHtml($source, 'print'),
+            'interactive_html' => $manager->toHtml($source, 'default', 'interactive-'),
+            'static_html' => $manager->toHtml($source, 'print', 'static-'),
         ]);
     }
 
@@ -177,10 +176,10 @@ class DemoController extends Controller
         ]);
     }
 
-    public function includes(CarveConverterInterface $carve, CarveManager $manager, ConfigIncludeResolver $resolver): View
+    public function includes(CarveManager $manager, ConfigIncludeResolver $resolver): View
     {
         $path = resource_path('carve/main.crv');
-        $fileReport = $carve->toHtmlFileWithReport($path);
+        $fileReport = $manager->toHtmlFileWithReport($path, idPrefix: 'file-');
         $dynamicSource = <<<'CARVE'
         = Account overview
 
@@ -188,7 +187,7 @@ class DemoController extends Controller
 
         {{ support-hours }}
         CARVE;
-        $dynamic = $manager->render($dynamicSource, 'config_snippets');
+        $dynamic = $manager->render($dynamicSource, 'config_snippets', 'dynamic-');
 
         return view('demo.file_includes', [
             'file_source' => (string) file_get_contents($path),
@@ -345,30 +344,30 @@ class DemoController extends Controller
 
         return view('demo.extensions', [
             'autolink_source' => $autolinkSource,
-            'autolink_html' => $manager->toHtml($autolinkSource),
+            'autolink_html' => $manager->toHtml($autolinkSource, idPrefix: 'autolink-'),
             'external_links_source' => $externalLinksSource,
-            'external_links_html' => $manager->toHtml($externalLinksSource),
+            'external_links_html' => $manager->toHtml($externalLinksSource, idPrefix: 'external-links-'),
             'smart_quotes_source' => $smartQuotesSource,
-            'smart_quotes_html' => $manager->toHtml($smartQuotesSource),
+            'smart_quotes_html' => $manager->toHtml($smartQuotesSource, idPrefix: 'smart-quotes-'),
             'heading_permalinks_source' => $headingPermalinksSource,
-            'heading_permalinks_html' => $manager->toHtml($headingPermalinksSource),
+            'heading_permalinks_html' => $manager->toHtml($headingPermalinksSource, idPrefix: 'permalinks-'),
             'mentions_source' => $mentionsSource,
-            'mentions_html' => $manager->toHtml($mentionsSource, 'with_mentions'),
+            'mentions_html' => $manager->toHtml($mentionsSource, 'with_mentions', 'mentions-'),
             'toc_source' => $tocSource,
-            'toc_html' => $manager->toHtml($tocSource, 'with_toc'),
+            'toc_html' => $manager->toHtml($tocSource, 'with_toc', 'toc-'),
             'wikilinks_source' => $wikilinksSource,
-            'wikilinks_html' => $manager->toHtml($wikilinksSource, 'with_wikilinks'),
+            'wikilinks_html' => $manager->toHtml($wikilinksSource, 'with_wikilinks', 'wikilinks-'),
             'default_attrs_source' => $defaultAttrsSource,
-            'default_attrs_html' => $manager->toHtml($defaultAttrsSource, 'with_default_attrs'),
+            'default_attrs_html' => $manager->toHtml($defaultAttrsSource, 'with_default_attrs', 'default-attrs-'),
             'frontmatter_source' => $frontmatterSource,
-            'frontmatter_html' => $manager->toHtml($frontmatterSource, 'with_frontmatter'),
+            'frontmatter_html' => $manager->toHtml($frontmatterSource, 'with_frontmatter', 'frontmatter-'),
             'frontmatter_meta' => $manager->render($frontmatterSource, 'with_frontmatter')->meta(),
             'semantic_source' => $semanticSource,
-            'semantic_html' => $manager->toHtml($semanticSource, 'with_semantic'),
+            'semantic_html' => $manager->toHtml($semanticSource, 'with_semantic', 'semantic-'),
             'mermaid_source' => $mermaidSource,
-            'mermaid_html' => $manager->toHtml($mermaidSource, 'with_mermaid'),
+            'mermaid_html' => $manager->toHtml($mermaidSource, 'with_mermaid', 'mermaid-'),
             'code_group_source' => $codeGroupSource,
-            'code_group_html' => $manager->toHtml($codeGroupSource, 'with_code_group'),
+            'code_group_html' => $manager->toHtml($codeGroupSource, 'with_code_group', 'code-group-'),
             'admonition_source' => $admonitionSource,
             'admonition_html' => $manager->toHtml($admonitionSource, 'with_admonition'),
         ]);
@@ -516,7 +515,7 @@ class DemoController extends Controller
         ];
 
         foreach ($diagrams as $key => &$entry) {
-            $entry['html'] = $manager->toHtml($entry['source'], 'with_diagrams');
+            $entry['html'] = $manager->toHtml($entry['source'], 'with_diagrams', $key.'-');
         }
         unset($entry);
 
@@ -539,7 +538,7 @@ class DemoController extends Controller
         return view('demo.diagrams', [
             'diagrams' => $diagrams,
             'img_fence_source' => $imgFenceSource,
-            'img_fence_html' => $manager->toHtml($imgFenceSource, 'with_img_fence'),
+            'img_fence_html' => $manager->toHtml($imgFenceSource, 'with_img_fence', 'img-fence-'),
             'extension_types' => ExtensionFactory::types(),
         ]);
     }
@@ -670,11 +669,11 @@ class DemoController extends Controller
             ],
         ];
 
-        foreach ($samples as &$sample) {
+        foreach ($samples as $key => &$sample) {
             if (($sample['canonical'] ?? true) && $manager->format($sample['source']) !== $sample['source']."\n") {
                 throw new \LogicException("Syntax example is not canonical: {$sample['title']}");
             }
-            $sample['html'] = $manager->toHtml($sample['source'], 'syntax');
+            $sample['html'] = $manager->toHtml($sample['source'], 'syntax', $key.'-');
         }
         unset($sample);
 
