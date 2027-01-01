@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Models\CarvePost;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 use MarkupCarve\Carve\Carve as Engine;
 use MarkupCarve\Carve\Diagnostics\Diagnostic;
@@ -42,8 +43,8 @@ class AuthoringController extends Controller
             'GitHub alert' => ['input' => $alert, 'source' => Carve::fromMarkdown($alert, 'gfm')],
             'HTML' => ['input' => $html, 'source' => Carve::fromHtml($html)],
         ];
-        foreach ($imports as &$import) {
-            $import['rendered'] = Carve::render($import['source']);
+        foreach ($imports as $format => &$import) {
+            $import['rendered'] = Carve::render($import['source'], idPrefix: 'import-'.Str::slug($format).'-');
         }
         unset($import);
 
@@ -67,11 +68,11 @@ class AuthoringController extends Controller
         }
 
         return view('demo.authoring', [
-            'document' => Carve::render($source),
+            'document' => Carve::render($source, idPrefix: 'post-'),
             'post' => $post,
             'document_view' => view()->file(resource_path('carve/authoring-guide.crv'))->render(),
             'comment_source' => $commentSource,
-            'comment' => Carve::render($commentSource, 'comment'),
+            'comment' => Carve::render($commentSource, 'comment', 'comment-'),
             'validation' => $validation,
             'imports' => $imports,
             'lint_source' => $lintSource,

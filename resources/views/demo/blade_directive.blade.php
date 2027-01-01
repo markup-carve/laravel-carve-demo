@@ -10,7 +10,8 @@
 
 <div class="card">
     <h2>Basic Usage: @@carve</h2>
-    <pre><code>@@carve($content)</code></pre>
+    <pre><code>@@carve($content, idPrefix: 'article-')</code></pre>
+    <p>Each text of a page gets its own id prefix, so the heading and footnote ids of two texts stay unique.</p>
 
     <div class="columns">
         <div>
@@ -20,7 +21,7 @@
         <div>
             <h3>Rendered (HTML)</h3>
             <div class="rendered carve">
-                @carve($carve_content)
+                @carve($carve_content, idPrefix: 'article-')
             </div>
         </div>
     </div>
@@ -36,7 +37,7 @@
 <div class="card">
     <h2>Safe Rendering for User Content</h2>
     <p>For user-submitted content, use a safe-mode converter profile via the facade:</p>
-    <pre><code>&#123;!! Carve::toHtml($content, 'user_content') !!&#125;</code></pre>
+    <pre><code>&#123;!! Carve::toHtml($content, 'user_content', 'comment-') !!&#125;</code></pre>
 
     <div class="columns">
         <div>
@@ -47,7 +48,7 @@
             <h3>Rendered (raw HTML off)</h3>
             <div class="rendered carve safe">
                 <span class="badge badge-safe">raw_html: false</span>
-                {!! \MarkupCarve\LaravelCarve\Facades\Carve::toHtml($user_content, 'user_content') !!}
+                {!! \MarkupCarve\LaravelCarve\Facades\Carve::toHtml($user_content, 'user_content', 'comment-') !!}
             </div>
         </div>
     </div>

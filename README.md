@@ -79,6 +79,9 @@ See the [screenshot gallery](docs/screenshots/) for the home page, Includes, the
 
 {{-- Plain text, HTML-escaped --}}
 @carveText($article->body)
+
+{{-- Several texts on one page: an id prefix keeps their ids unique --}}
+@carve($comment->body, 'user_content', 'comment-')
 ```
 
 ### Facade
