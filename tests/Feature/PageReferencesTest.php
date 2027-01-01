@@ -41,7 +41,7 @@ class PageReferencesTest extends TestCase
     }
 
     /**
-     * @param list<string> $ids
+     * @param  list<string>  $ids
      */
     #[DataProvider('prefixedIds')]
     public function test_parts_of_a_page_have_their_own_id_prefix(string $path, array $ids): void
@@ -83,8 +83,7 @@ class PageReferencesTest extends TestCase
     }
 
     /**
-     * @param array<string, string> $pages HTML by path
-     *
+     * @param  array<string, string>  $pages  HTML by path
      * @return list<string>
      */
     private static function problems(array $pages): array
@@ -125,8 +124,7 @@ class PageReferencesTest extends TestCase
     /**
      * Fragments of links into the checked pages; a link to another site is not followed.
      *
-     * @param array<string, list<string>> $ids
-     *
+     * @param  array<string, list<string>>  $ids
      * @return list<string>
      */
     private static function missingLinkTargets(Element $element, string $path, array $ids): array
@@ -146,8 +144,7 @@ class PageReferencesTest extends TestCase
     }
 
     /**
-     * @param list<string> $ids
-     *
+     * @param  list<string>  $ids
      * @return list<string>
      */
     private static function missingIdReferences(Element $element, array $ids): array
